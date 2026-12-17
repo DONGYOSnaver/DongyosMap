@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DỘNGYỘS World Map</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- 메인 스타일 -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 로그인 스타일 -->
+  <link rel="stylesheet" href="login/login.css">
+</head>
+<body>
+
+  <!-- 지도 -->
+  <div id="map"></div>
+
+  <!-- 상단 플로팅 아일랜드 -->
+  <nav class="nav-island">
+
+    <div class="nav-left">
+
+      <button
+        type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="menuPanel"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="#" class="logo">DỘNGYỘS♛</a>
+
+      <!-- 메뉴 -->
+      <div class="menu-panel" id="menuPanel">
+        <ul>
+
+          <li class="menu-user" id="menuUser"></li>
+
+          <li>
+            <a href="#" onclick="resetMap(); closeMenu();">
+              🏠 홈 위치로 이동
+            </a>
+          </li>
+
+          <li>
+            <a href="#" onclick="changeMap('street'); closeMenu();">
+              🗺️ 일반 지도 보기
+            </a>
+          </li>
+
+          <li>
+            <a href="#" onclick="changeMap('satellite'); closeMenu();">
+              🛰️ 위성 지도 보기
+            </a>
+          </li>
+
+          <li>
+            <a href="#" onclick="changeMap('hybrid'); closeMenu();">
+              🌐 하이브리드 지도 보기
+            </a>
+          </li>
+
+          <li>
+            <a href="#" id="authLink" class="js-open-login">
+              로그인
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- 검색창 -->
+    <div class="nav-search">
+      <input
+        id="search"
+        type="text"
+        placeholder="도시 또는 장소 검색..."
+        autocomplete="off"
+      >
+    </div>
+
+    <!-- 지도 모드 -->
+    <div class="nav-mode">
+
+      <button id="streetBtn"
+              onclick="changeMap('street')">
+        일반
+      </button>
+
+      <button id="satBtn"
+              class="active"
+              onclick="changeMap('satellite')">
+        위성
+      </button>
+
+      <button id="hybridBtn"
+              onclick="changeMap('hybrid')">
+        하이브리드
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- 지도 컨트롤 -->
+  <div class="controls">
+
+    <button onclick="zoomIn()" aria-label="확대">
+      +
+    </button>
+
+    <button onclick="zoomOut()" aria-label="축소">
+      −
+    </button>
+
+    <button onclick="resetMap()" aria-label="홈">
+      ⌂
+    </button>
+
+  </div>
+
+  <!-- 실시간 지역 및 날씨 정보 -->
+  <div class="weather-info" id="weatherInfo">
+    <span class="weather-location" id="weatherLocation">위치 확인 중...</span>
+    <span class="weather-divider">|</span>
+    <span class="weather-icon" id="weatherIcon">🌤️</span>
+    <span class="weather-temp" id="weatherTemp">--°C</span>
+    <span class="weather-desc" id="weatherDesc">불러오는 중</span>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- 지도 스크립트 -->
+  <script src="script.js"></script>
+
+  <!-- 로그인 스크립트 -->
+  <script src="login/login.js"></script>
+
+</body>
+</html>
